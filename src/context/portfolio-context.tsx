@@ -14,6 +14,9 @@ import { CheckCircle2 } from 'lucide-react';
 
 export type Language = 'vi' | 'en';
 export type ThemeMode = 'light' | 'dark';
+export type AudienceRole = 'all' | 'gov' | 'erp' | 'sap';
+
+const VALID_ROLES: AudienceRole[] = ['all', 'gov', 'erp', 'sap'];
 
 interface PortfolioContextValue {
   lang: Language;
@@ -21,6 +24,8 @@ interface PortfolioContextValue {
   toggleLang: () => void;
   theme: ThemeMode;
   toggleTheme: () => void;
+  role: AudienceRole;
+  setRole: (role: AudienceRole) => void;
   showToast: (message: string) => void;
   mounted: boolean;
 }
@@ -33,6 +38,7 @@ const THEME_STORAGE_KEY = 'hva-theme';
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>('vi');
   const [theme, setThemeState] = useState<ThemeMode>('light');
+  const [role, setRoleState] = useState<AudienceRole>('all');
   const [mounted, setMounted] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,6 +61,12 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       } else {
         setThemeState('light');
         document.documentElement.classList.remove('dark');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRole = params.get('role') as AudienceRole | null;
+      if (urlRole && VALID_ROLES.includes(urlRole)) {
+        setRoleState(urlRole);
       }
     } catch {
       // Ignore storage access errors in restricted contexts
@@ -107,6 +119,22 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const setRole = useCallback((nextRole: AudienceRole) => {
+    setRoleState(nextRole);
+    try {
+      const url = new URL(window.location.href);
+      if (nextRole === 'all') {
+        url.searchParams.delete('role');
+      } else {
+        url.searchParams.set('role', nextRole);
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      window.history.replaceState(null, '', nextUrl);
+    } catch {
+      // Ignore URL update errors
+    }
+  }, []);
+
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
     if (toastTimerRef.current) {
@@ -124,10 +152,12 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       toggleLang,
       theme,
       toggleTheme,
+      role,
+      setRole,
       showToast,
       mounted,
     }),
-    [lang, setLang, toggleLang, theme, toggleTheme, showToast, mounted],
+    [lang, setLang, toggleLang, theme, toggleTheme, role, setRole, showToast, mounted],
   );
 
   return (

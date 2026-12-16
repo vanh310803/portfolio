@@ -1,25 +1,33 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { usePortfolio } from '@/context/portfolio-context';
-import { PERSONAL_INFO, UI_COPY, pickText } from '@/data/portfolio-data';
-
-const NAV_ITEMS = [
-  { id: 'capabilities', label: UI_COPY.nav.about },
-  { id: 'projects', label: UI_COPY.nav.projects },
-  { id: 'skills', label: UI_COPY.nav.skills },
-  { id: 'consulting', label: UI_COPY.nav.consulting },
-  { id: 'contact', label: UI_COPY.nav.contact },
-];
+import { PERSONAL_INFO, ROLE_PROFILES, UI_COPY, pickText } from '@/data/portfolio-data';
 
 export function Navbar() {
-  const { lang, setLang, theme, toggleTheme } = usePortfolio();
+  const { lang, setLang, theme, toggleTheme, role } = usePortfolio();
   const [activeSection, setActiveSection] = useState<string>('capabilities');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const showConsulting = ROLE_PROFILES[role].showConsulting;
+
+  const navItems = useMemo(
+    () =>
+      [
+        { id: 'capabilities', label: UI_COPY.nav.about },
+        { id: 'projects', label: UI_COPY.nav.projects },
+        { id: 'skills', label: UI_COPY.nav.skills },
+        ...(showConsulting ? [{ id: 'consulting', label: UI_COPY.nav.consulting }] : []),
+        { id: 'contact', label: UI_COPY.nav.contact },
+      ] as const,
+    [showConsulting],
+  );
+
+  const cvHref = role === 'all' ? '/cv' : `/cv?role=${role}`;
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -31,7 +39,7 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
-      const offsets = NAV_ITEMS.map((item) => {
+      const offsets = navItems.map((item) => {
         const el = document.getElementById(item.id);
         if (!el) return { id: item.id, top: Infinity };
         return { id: item.id, top: Math.abs(el.getBoundingClientRect().top - 120) };
@@ -44,7 +52,7 @@ export function Navbar() {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [navItems]);
 
   const handleNavClick = (id: string) => {
     setActiveSection(id);
@@ -55,18 +63,16 @@ export function Navbar() {
     <header
       className={`no-print fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'glass-panel border-b border-slate-200/80 shadow-sm shadow-slate-900/5 dark:border-slate-800/80 dark:shadow-black/30'
+          ? 'glass-panel border-b border-slate-200/80 shadow-xs shadow-slate-900/5 dark:border-slate-800/80 dark:shadow-black/30'
           : 'bg-transparent'
       }`}
     >
-      {/* Scroll progress indicator */}
       <motion.div
         style={{ scaleX }}
-        className="absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500"
+        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-blue-600 dark:bg-blue-500"
       />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#top"
           className="group flex items-center gap-2.5 rounded-xl focus:outline-none"
@@ -74,7 +80,7 @@ export function Navbar() {
           <motion.span
             whileHover={{ rotate: -4, scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-extrabold tracking-tight text-white shadow-sm dark:bg-blue-600"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-extrabold tracking-tight text-white shadow-xs dark:bg-blue-600"
           >
             VA
           </motion.span>
@@ -82,15 +88,14 @@ export function Navbar() {
             <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-white">
               {pickText(PERSONAL_INFO.fullName, lang)}
             </span>
-            <span className="font-mono-code block text-[11px] font-medium text-blue-600 dark:text-blue-400">
-              Business Analyst · ERP &amp; Gov
+            <span className="font-mono-code block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              {pickText(ROLE_PROFILES[role].portraitSubtitle, lang)}
             </span>
           </div>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-white/80 p-1 backdrop-blur-md md:flex dark:border-slate-800 dark:bg-slate-900/80">
-          {NAV_ITEMS.map((item) => {
+        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-white/85 p-1 backdrop-blur-md md:flex dark:border-slate-800 dark:bg-slate-900/85">
+          {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -100,14 +105,14 @@ export function Navbar() {
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   isActive
                     ? 'text-slate-900 dark:text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-slate-100 shadow-xs dark:bg-slate-800"
+                    className="absolute inset-0 rounded-full bg-slate-100 dark:bg-slate-800"
                   />
                 )}
                 <span className="relative z-10">{pickText(item.label, lang)}</span>
@@ -116,9 +121,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Actions: Language + Theme + CV */}
         <div className="flex items-center gap-2">
-          {/* Bilingual Switcher */}
           <div
             role="group"
             aria-label="Language switcher"
@@ -141,7 +144,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="lang-pill"
                       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-blue-600"
+                      className="absolute inset-0 rounded-full bg-slate-900 dark:bg-blue-600"
                     />
                   )}
                   <span className="relative z-10">{code}</span>
@@ -150,7 +153,6 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Theme Toggle */}
           <motion.button
             type="button"
             onClick={toggleTheme}
@@ -184,16 +186,14 @@ export function Navbar() {
             </AnimatePresence>
           </motion.button>
 
-          {/* CV Button */}
           <Link
-            href="/cv"
-            className="hidden items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-600 active:scale-95 sm:inline-flex dark:bg-blue-600 dark:hover:bg-blue-500"
+            href={cvHref}
+            className="hidden items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 active:scale-95 sm:inline-flex dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>{pickText(UI_COPY.nav.viewCv, lang)}</span>
           </Link>
 
-          {/* Mobile Menu Trigger */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -205,7 +205,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -216,7 +215,7 @@ export function Navbar() {
             className="glass-panel overflow-hidden border-t border-slate-200/80 md:hidden dark:border-slate-800/80"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
@@ -227,7 +226,7 @@ export function Navbar() {
                 </a>
               ))}
               <Link
-                href="/cv"
+                href={cvHref}
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
               >

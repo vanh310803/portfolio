@@ -1,8 +1,25 @@
-import type { Language } from '@/context/portfolio-context';
+import type { AudienceRole, Language } from '@/context/portfolio-context';
 
 export interface LocalizedText {
   vi: string;
   en: string;
+}
+
+export interface RoleMetric {
+  value: string;
+  label: LocalizedText;
+}
+
+export interface RoleProfile {
+  key: AudienceRole;
+  tabLabel: LocalizedText;
+  audienceTag: LocalizedText;
+  portraitSubtitle: LocalizedText;
+  headlinePrefix: LocalizedText;
+  headlineAccent: LocalizedText;
+  description: LocalizedText;
+  metrics: RoleMetric[];
+  showConsulting: boolean;
 }
 
 export type ProjectCategory = 'gov' | 'sap' | 'product' | 'consulting';
@@ -32,6 +49,7 @@ export interface CaseStudy {
   id: string;
   slug: string;
   category: ProjectCategory;
+  roles: AudienceRole[];
   visualKind: ProjectVisualKind;
   featured: boolean;
   title: LocalizedText;
@@ -43,6 +61,7 @@ export interface CaseStudy {
   badgeTone: 'blue' | 'emerald' | 'amber' | 'violet' | 'slate';
   liveUrl?: string;
   keyHighlight: LocalizedText;
+  shortSummary: LocalizedText;
   summary: LocalizedText;
   problem: LocalizedText;
   approach: LocalizedText[];
@@ -55,6 +74,7 @@ export interface CaseStudy {
 
 export interface ValuePillar {
   id: string;
+  roles: AudienceRole[];
   icon: 'workflow' | 'landmark' | 'code';
   eyebrow: LocalizedText;
   title: LocalizedText;
@@ -64,6 +84,7 @@ export interface ValuePillar {
 
 export interface SkillGroup {
   id: string;
+  roles: AudienceRole[];
   icon: 'layers' | 'database' | 'terminal' | 'sparkles';
   title: LocalizedText;
   subtitle: LocalizedText;
@@ -75,6 +96,7 @@ export interface SkillGroup {
 
 export interface AdditionalExperience {
   id: string;
+  roles: AudienceRole[];
   title: LocalizedText;
   organization: string;
   timeframe: string;
@@ -85,6 +107,7 @@ export interface AdditionalExperience {
 
 export interface TimelineItem {
   id: string;
+  roles: AudienceRole[];
   period: LocalizedText;
   role: LocalizedText;
   organization: LocalizedText;
@@ -126,6 +149,133 @@ export const PERSONAL_INFO = {
     },
     period: '10/2021 – 10/2025',
     gpa: '3.20 / 4.0',
+  },
+};
+
+export const ROLE_PROFILES: Record<AudienceRole, RoleProfile> = {
+  all: {
+    key: 'all',
+    tabLabel: { vi: 'Toàn diện · Khách thuê Web', en: 'Full Profile · Web Clients' },
+    audienceTag: {
+      vi: 'Hồ sơ Năng lực Toàn diện & Tư vấn Giải pháp Số',
+      en: 'Full Capabilities · Business Analysis & Web Consulting',
+    },
+    portraitSubtitle: {
+      vi: 'Business Analyst · Tư vấn & Xây dựng Giải pháp Số',
+      en: 'Business Analyst · Digital Solution Consultant',
+    },
+    headlinePrefix: {
+      vi: 'Chuyển hóa nghiệp vụ phức tạp thành',
+      en: 'Turning complex business workflows into',
+    },
+    headlineAccent: {
+      vi: 'giải pháp số chuẩn mực & chạy thực tế',
+      en: 'structured, production-ready digital solutions',
+    },
+    description: {
+      vi: 'Business Analyst có nền tảng SAP ERP (FPT Software) và kỹ thuật phần mềm (Java/Web/Flutter). Trực tiếp phân tích, thiết kế hệ thống và triển khai trọn gói từ nền tảng Chính phủ quy mô lớn đến Website thương hiệu, AI và giải pháp vận hành B2B.',
+      en: 'Tech-savvy Business Analyst grounded in SAP ERP (FPT Software) and software engineering (Java/Web/Flutter). Delivering end-to-end analysis and production builds across large-scale Gov platforms, commercial web storefronts, AI apps, and B2B operations.',
+    },
+    metrics: [
+      { value: '312+', label: { vi: 'Biểu mẫu động & API liên thông DVC', en: 'Dynamic eForms & DVC API Contracts' } },
+      { value: '24 URD', label: { vi: '210 UC hệ thống quản lý địa bàn', en: '210 UCs in Municipal Gov Platform' } },
+      { value: '50M VNĐ', label: { vi: 'Đầu tư ĐH FPT cho App AI CURA', en: 'FPTU Funding for CURA AI App' } },
+      { value: 'A → Z', label: { vi: 'Tự chủ thiết kế & lập trình Web Live', en: 'Full-Cycle Web & AI Product Delivery' } },
+    ],
+    showConsulting: true,
+  },
+  gov: {
+    key: 'gov',
+    tabLabel: { vi: 'BA Khối Chính phủ (Gov)', en: 'Gov-Domain BA' },
+    audienceTag: {
+      vi: 'Hồ sơ Ứng tuyển · Business Analyst Domain Chính phủ',
+      en: 'Recruiter View · Public Sector & E-Government BA',
+    },
+    portraitSubtitle: {
+      vi: 'Business Analyst · Khối Chính phủ & Dịch vụ công',
+      en: 'Business Analyst · E-Government & Public Sector',
+    },
+    headlinePrefix: {
+      vi: 'Business Analyst chuyên sâu',
+      en: 'Business Analyst specialized in',
+    },
+    headlineAccent: {
+      vi: 'Hệ thống Chính phủ & Dịch vụ công',
+      en: 'E-Government & Public Service Systems',
+    },
+    description: {
+      vi: 'Trực tiếp đảm nhiệm đặc tả nghiệp vụ và kiểm thử luồng tại FINT JSC cho UBND Phường Thanh Liệt, Cục Tần số Vô tuyến điện và EVNICT. Mạnh về tháo gỡ kho biểu mẫu quy mô lớn, chuẩn hóa URD/SRS, hiệu chỉnh API biểu mẫu động và trực tiếp Demo chốt giải pháp với khách hàng nhà nước.',
+      en: 'Hands-on Government BA at FINT JSC across Thanh Liet Ward, Radio Frequency Authority, and EVNICT. Proven strength in untangling hundreds of fragmented forms, authoring URD/SRS specs, aligning dynamic form APIs, and leading live stakeholder demos.',
+    },
+    metrics: [
+      { value: '312', label: { vi: 'Biểu mẫu động JSON & hiệu chỉnh API', en: 'Dynamic JSON eForms & API Tuning' } },
+      { value: '24 URD', label: { vi: '210 Use Cases & 228 biểu mẫu rà soát', en: '210 Use Cases & 228 Forms Audited' } },
+      { value: '16+ GP', label: { vi: 'Mapping Bản khai – Tần số – Thông báo phí', en: 'Declaration – Spectrum – Fee Mapping' } },
+      { value: '5 Docs', label: { vi: 'Bộ tài liệu thiết kế & tích hợp EVNICT', en: 'Official EVNICT Handoff Documents' } },
+    ],
+    showConsulting: false,
+  },
+  erp: {
+    key: 'erp',
+    tabLabel: { vi: 'BA ERP', en: 'ERP Business Analyst' },
+    audienceTag: {
+      vi: 'Hồ sơ Ứng tuyển · Business Analyst Hệ thống ERP',
+      en: 'Recruiter View · Enterprise & ERP Business Analyst',
+    },
+    portraitSubtitle: {
+      vi: 'Business Analyst · ERP & Tích hợp Doanh nghiệp',
+      en: 'Business Analyst · ERP & Enterprise Systems',
+    },
+    headlinePrefix: {
+      vi: 'Business Analyst quy trình',
+      en: 'Business Analyst for',
+    },
+    headlineAccent: {
+      vi: 'ERP & Vận hành Doanh nghiệp chuẩn hóa',
+      en: 'ERP Workflows & Enterprise Operations',
+    },
+    description: {
+      vi: 'Đào tạo chuyên ngành hẹp Kỹ thuật phần mềm – SAP tại ĐH FPT, thực tập SAP S/4HANA tại FPT Software và trực tiếp thiết kế 4 module ERP nội bộ trên Odoo (Nhân sự, Tuyển dụng, Tài sản, Nghỉ phép) cùng bài toán tích hợp doanh nghiệp & vận hành thu chi B2B.',
+      en: 'Trained in Software Engineering – SAP at FPT University and SAP S/4HANA at FPT Software, plus designing 4 internal Odoo ERP modules (HR, Recruitment, Assets, Leave), enterprise system integrations, and B2B cashflow workflows.',
+    },
+    metrics: [
+      { value: 'SAP S/4', label: { vi: 'MM, SD, FI/CO, PP & ABAP FS/TS', en: 'MM, SD, FI/CO, PP & ABAP FS/TS' } },
+      { value: '4 Modules', label: { vi: 'Odoo ERP Nội bộ (HR, TS, Nghỉ phép)', en: 'Internal Odoo ERP (HR, Assets, Leave)' } },
+      { value: '2-Way', label: { vi: 'Tích hợp động ServiceDesk ↔ DevOps', en: 'Dynamic ServiceDesk ↔ DevOps Sync' } },
+      { value: 'B2B Ops', label: { vi: 'Thiết kế luồng Thu Chi & Công nợ', en: 'Supply, Debt & Cashflow Modeling' } },
+    ],
+    showConsulting: false,
+  },
+  sap: {
+    key: 'sap',
+    tabLabel: { vi: 'Chuyên sâu SAP', en: 'SAP Specialist' },
+    audienceTag: {
+      vi: 'Hồ sơ Ứng tuyển · SAP Business Analyst / Functional & ABAP',
+      en: 'Recruiter View · SAP BA / Functional & ABAP Consultant',
+    },
+    portraitSubtitle: {
+      vi: 'SAP Business Analyst · S/4HANA & ABAP FS/TS',
+      en: 'SAP Business Analyst · S/4HANA & ABAP FS/TS',
+    },
+    headlinePrefix: {
+      vi: 'Nền tảng chuyên ngành',
+      en: 'Trained and experienced in',
+    },
+    headlineAccent: {
+      vi: 'SAP S/4HANA, ABAP & Đặc tả FS/TS',
+      en: 'SAP S/4HANA, ABAP & Enterprise FS/TS',
+    },
+    description: {
+      vi: 'Tốt nghiệp chuyên ngành hẹp Kỹ thuật phần mềm – SAP (ĐH FPT) và thực tập SAP ERP tại FPT Software (08/2024 – 01/2025). Thực hành trực tiếp các module MM, SD, FI/CO, PP trên S/4HANA & SAPGUI, viết BRD/SRS/FS/TS chuẩn SAP và hoàn thiện dự án Transport Checking System trên SAP DEV Client 302.',
+      en: 'Graduated in Software Engineering – SAP (FPT University) and completed SAP ERP internship at FPT Software (Aug 2024 – Jan 2025). Hands-on with MM, SD, FI/CO, PP on S/4HANA & SAPGUI, authoring BRD/SRS/FS/TS specs and delivering Transport Checking System on SAP DEV Client 302.',
+    },
+    metrics: [
+      { value: 'S/4HANA', label: { vi: 'Master Data, MM/SD/FI-CO & SAPGUI', en: 'Master Data, MM/SD/FI-CO & SAPGUI' } },
+      { value: 'ABAP', label: { vi: 'Trọng tâm thực tập & FS/TS tại FSoft', en: 'Core Internship Focus & FS/TS @ FSoft' } },
+      { value: 'Client 302', label: { vi: 'Transport Checking & ATC/SCI Gate', en: 'Transport Checking & ATC/SCI Gate' } },
+      { value: '4 Docs', label: { vi: 'BRD, SRS, FS & TS chuẩn quy trình SAP', en: 'Enterprise BRD, SRS, FS & TS Specs' } },
+    ],
+    showConsulting: false,
   },
 };
 
@@ -286,9 +436,9 @@ export const UI_COPY = {
       en: 'Filter by domain or open any card to inspect the problem framing, interactive BA workflow diagram, deliverables, and verified outcomes.',
     },
     filters: [
-      { key: 'all' as const, label: { vi: 'Tất cả (7)', en: 'All (7)' } },
+      { key: 'all' as const, label: { vi: 'Tất cả (8)', en: 'All (8)' } },
       { key: 'gov' as const, label: { vi: 'Chính phủ & Tích hợp', en: 'Gov & Enterprise' } },
-      { key: 'sap' as const, label: { vi: 'SAP ERP', en: 'SAP ERP' } },
+      { key: 'sap' as const, label: { vi: 'SAP & ERP', en: 'SAP & ERP' } },
       { key: 'product' as const, label: { vi: 'Sản phẩm AI & Web A–Z', en: 'AI & A–Z Web Builds' } },
       { key: 'consulting' as const, label: { vi: 'Tư vấn Giải pháp B2B', en: 'B2B Solution Proposal' } },
     ],
@@ -340,6 +490,7 @@ export const UI_COPY = {
 export const VALUE_PILLARS: ValuePillar[] = [
   {
     id: 'ba-core',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'workflow',
     eyebrow: { vi: '01 · NGHIỆP VỤ & TÀI LIỆU', en: '01 · ANALYSIS & DOCUMENTATION' },
     title: {
@@ -358,6 +509,7 @@ export const VALUE_PILLARS: ValuePillar[] = [
   },
   {
     id: 'erp-gov',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'landmark',
     eyebrow: { vi: '02 · TƯ DUY HỆ THỐNG LỚN', en: '02 · GOV & SAP ERP MINDSET' },
     title: {
@@ -376,6 +528,7 @@ export const VALUE_PILLARS: ValuePillar[] = [
   },
   {
     id: 'tech-builder',
+    roles: ['all', 'erp', 'sap'],
     icon: 'code',
     eyebrow: { vi: '03 · KỸ THUẬT & THỰC THI A–Z', en: '03 · TECH-SAVVY EXECUTION' },
     title: {
@@ -399,6 +552,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'thanh-liet-gov',
     slug: 'thanh-liet-gov',
     category: 'gov',
+    roles: ['all', 'gov'],
     visualKind: 'gov-architecture',
     featured: true,
     title: {
@@ -423,6 +577,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Tiếp nhận dự án từ Senior BA, một mình gỡ rối 228 biểu mẫu thành 24 bộ URD v0.2 chuẩn hóa & trực tiếp Demo chốt với UBND Phường.',
       en: 'Key Impact: Assumed handover from Senior BA, restructured 228 forms into 24 unified URDs v0.2 & led live Ward client demos.',
+    },
+    shortSummary: {
+      vi: 'Tiếp nhận bàn giao từ Senior BA, gỡ rối 228 biểu mẫu phân mảnh, trực tiếp Demo giao diện mới với UBND Phường và hoàn thiện 24 URD v0.2 (210 UC) + SRS.',
+      en: 'Assumed handover from Senior BA, restructured 228 fragmented forms into 24 URD v0.2 specs (210 UCs) + SRS and led live Ward client demos.',
     },
     summary: {
       vi: 'Tiếp nhận bàn giao hệ thống quản lý địa bàn quy mô 5 phòng chuyên môn với kho tài liệu và 228 biểu mẫu khảo sát vốn bị phân mảnh từ giai đoạn trước. Sắp xếp lại toàn bộ luồng nghiệp vụ, thống nhất giao diện demo với UBND Phường và hoàn thiện bộ 24 tài liệu URD v0.2 (210 Use Cases / 1.072 giao dịch) cùng SRS.',
@@ -516,6 +674,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'cuc-tan-so-eform',
     slug: 'cuc-tan-so-eform',
     category: 'gov',
+    roles: ['all', 'gov'],
     visualKind: 'eform-pipeline',
     featured: true,
     title: {
@@ -540,6 +699,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Làm chủ 312 biểu mẫu động JSON, trực tiếp hiệu chỉnh API, đặc tả Mapping Tần số – 16 Giấy phép – Thông báo phí & Unit Test toàn luồng.',
       en: 'Key Impact: Owned 312 dynamic JSON eForms, tuned API contracts, specified Spectrum–16 Licenses–Fee mapping & ran E2E flow unit tests.',
+    },
+    shortSummary: {
+      vi: 'Cấu hình 312 biểu mẫu động JSON, hiệu chỉnh API biểu mẫu, đặc tả Mapping Bản khai – Tần số – 16 Giấy phép – Thông báo phí và tự Unit Test luồng hệ thống.',
+      en: 'Configured 312 JSON eForms, tuned form APIs, specified Declaration–Spectrum–16 Licenses–Fee mapping, and ran system flow unit tests.',
     },
     summary: {
       vi: 'Tham gia xuyên suốt từ giai đoạn cấu hình 312 biểu mẫu động liên thông Cổng Dịch vụ công đến đặc tả nghiệp vụ lõi của phần mềm cấp phép tần số: mapping Bản khai -> Tính toán/Ấn định tần số -> Giấy phép -> Thông báo phí (Cấp quyền, Băng tần, Vệ tinh, Chậm nộp), hiệu chỉnh API biểu mẫu động, đề xuất giải pháp cho khách hàng và Unit Test luồng hệ thống.',
@@ -633,6 +796,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'anytime-authentic-cso',
     slug: 'anytime-authentic-cso',
     category: 'product',
+    roles: ['all'],
     visualKind: 'watch-luxury',
     featured: true,
     liveUrl: 'https://anytime-authentic.vercel.app',
@@ -658,6 +822,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Tự làm chủ 100% từ PRD, ERD 2 tầng đến code Next.js 15 + Gemini AI Smart Paste (<60s đăng bài) đang chạy Production thực tế.',
       en: 'Key Impact: 100% A–Z ownership from PRD & 2-tier ERD to live Next.js 15 + Gemini AI Smart Paste (<60s publishing) in production.',
+    },
+    shortSummary: {
+      vi: 'Xây dựng trọn gói A–Z Showroom đồng hồ cao cấp với Smart Paste AI (<60s đăng bài), tách nền WASM $0 và Showroom 3D Studio đang chạy thực tế.',
+      en: 'Built A–Z luxury watch showroom featuring Gemini Smart Paste AI (<60s listing), $0 WASM background removal, and 3D Studio live in production.',
     },
     summary: {
       vi: 'Xây dựng trọn gói nền tảng Showroom số cho thương hiệu đồng hồ cao cấp Anytime Authentic. Giải quyết triệt để 4 nút thắt của người bán đa kênh (trôi bài Facebook/Zalo, lệch định vị trên sàn rao vặt, nhập liệu thủ công chậm và chi phí hạ tầng) bằng Smart Paste AI (<60s), tách nền ảnh WASM 0đ trên trình duyệt, Showroom 3D Studio và bộ lọc 15 nhóm thuộc tính chuẩn Chrono24.',
@@ -750,6 +918,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'cura-gi-scanner',
     slug: 'cura-gi-scanner',
     category: 'product',
+    roles: ['all'],
     visualKind: 'cura-phone',
     featured: true,
     title: {
@@ -774,6 +943,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Nhận vốn đầu tư 50.000.000 VNĐ từ ĐH FPT; trực tiếp đảm nhiệm cả Phân tích nghiệp vụ (Figma) lẫn Lập trình Flutter + GPT API.',
       en: 'Key Impact: Secured 50,000,000 VND funding from FPT University while handling both Business Analysis (Figma) and Flutter + GPT API coding.',
+    },
+    shortSummary: {
+      vi: 'Ứng dụng Flutter tích hợp GPT API nhận diện thực phẩm và tra cứu chỉ số đường huyết (GI); được Đại học FPT đầu tư 50.000.000 VNĐ.',
+      en: 'Flutter mobile app using GPT API for meal recognition and Glycemic Index (GI) tracking; funded 50,000,000 VND by FPT University.',
     },
     summary: {
       vi: 'Tham gia phân tích nghiệp vụ, thiết kế luồng sản phẩm và lập trình ứng dụng di động CURA giúp người bệnh tiểu đường và người ăn kiêng theo dõi chỉ số đường huyết (GI) qua thao tác chụp ảnh món ăn. Ứng dụng xây dựng trên Flutter kết hợp API AI GPT để nhận diện món ăn, tra cứu ngưỡng GI và đưa ra gợi ý khẩu phần — nhận được gói đầu tư 50.000.000 VNĐ từ Trường Đại học FPT.',
@@ -866,6 +1039,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'sap-transport-checking',
     slug: 'sap-transport-checking',
     category: 'sap',
+    roles: ['all', 'erp', 'sap'],
     visualKind: 'sap-gate',
     featured: true,
     title: {
@@ -890,6 +1064,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Nền tảng SAP bài bản tại FPT Software — viết trọn bộ BRD/SRS/FS/TS và triển khai Quality Gate (ATC/SCI) trên SAP DEV Client 302.',
       en: 'Key Impact: Rigorous SAP training at FPT Software — authored full BRD/SRS/FS/TS specs and shipped ATC/SCI Quality Gate on SAP DEV Client 302.',
+    },
+    shortSummary: {
+      vi: 'Thực tập SAP S/4HANA (MM, SD, FI/CO, trọng tâm ABAP) tại FPT Software; viết BRD/SRS/FS/TS và hoàn thiện Transport Checking System trên SAP DEV Client 302.',
+      en: 'SAP S/4HANA internship (MM, SD, FI/CO, ABAP focus) at FPT Software; authored BRD/SRS/FS/TS and built Transport Checking System on SAP DEV Client 302.',
     },
     summary: {
       vi: 'Trong kỳ thực tập tại FPT Software (08/2024 – 01/2025), tôi tiếp cận các phân hệ SAP phổ thông (MM, SD, FI/CO, PP, S/4HANA) với trọng tâm thực hành ABAP: tạo Master Data, thao tác quy trình mua bán & xuất nhập kho và viết tài liệu FS/TS. Điểm nhấn là dự án Transport Checking System (09/2024 – 12/2024) số hóa quy trình kiểm soát chất lượng và đẩy Transport Request (TR) trên SAP DEV Client 302.',
@@ -982,6 +1160,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'inox-b2b-operations',
     slug: 'inox-b2b-operations',
     category: 'consulting',
+    roles: ['all', 'erp'],
     visualKind: 'inox-erp',
     featured: true,
     title: {
@@ -1006,6 +1185,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Chuyển hóa nghiệp vụ kế toán & chuỗi cung ứng Inox phức tạp thành giải pháp Web “Zero-Jargon” 4 bước cho chủ hộ kinh doanh.',
       en: 'Key Impact: Distilled complex steel fabrication & accounting rules into a 4-step “Zero-Jargon” Web Operations proposal for non-tech owners.',
+    },
+    shortSummary: {
+      vi: 'Khảo sát chuỗi Nguồn cung → Gia công → Đại lý và đề xuất hệ thống Web Thu chi – Công nợ tối giản (“Zero-Jargon”) cho chủ hộ kinh doanh Inox.',
+      en: 'Mapped Supply → Fabrication → Dealer flows and proposed a simplified “Zero-Jargon” cashbook & debt operations web system for stainless steel B2B.',
     },
     summary: {
       vi: 'Thực hiện khảo sát thực tế cho hộ kinh doanh chuỗi cung ứng Inox (nhập vật tư Inox từ nguồn cung → gia công thành phẩm → phân phối sỉ cho các đại lý). Đề xuất kiến trúc Web quản trị thu chi kế toán & vận hành theo triết lý “Zero-Jargon”: đơn giản hóa tối đa thuật ngữ kế toán/pháp lý/công nghệ để chủ hộ sử dụng trơn tru ngay lập tức.',
@@ -1094,6 +1277,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'evnict-integration',
     slug: 'evnict-integration',
     category: 'gov',
+    roles: ['all', 'gov', 'erp', 'sap'],
     visualKind: 'evn-sync',
     featured: false,
     title: {
@@ -1118,6 +1302,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyHighlight: {
       vi: 'Điểm sáng: Tự động hóa đồng bộ 2 chiều ServiceDesk Plus ↔ Azure DevOps và trực tiếp hoàn thiện bàn giao trọn bộ 5 tài liệu nghiệm thu cho EVN.',
       en: 'Key Impact: Automated 2-way ServiceDesk Plus ↔ Azure DevOps synchronization and delivered all 5 official EVN acceptance documents.',
+    },
+    shortSummary: {
+      vi: 'Thiết kế cấu hình động tích hợp ServiceDesk Plus ↔ Azure DevOps và trực tiếp bàn giao đủ 5 tài liệu thiết kế, cài đặt, sử dụng, tích hợp cho EVNICT.',
+      en: 'Designed dynamic ServiceDesk Plus ↔ Azure DevOps integration specs and delivered all 5 official design, setup, user, and integration docs for EVNICT.',
     },
     summary: {
       vi: 'Xây dựng hệ thống cấu hình động tích hợp dữ liệu giữa ServiceDesk Plus và Azure DevOps cho EVNICT. Giải quyết 4 điểm bất cập quy trình thủ công, thiết kế luồng đồng bộ tự động, phối hợp chặt chẽ cùng Dev kiểm thử logic đồng bộ và trực tiếp hoàn thiện bàn giao trọn bộ 5 tài liệu nghiệm thu cho EVN.',
@@ -1202,35 +1390,124 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: 'odoo-internal-erp',
+    slug: 'odoo-internal-erp',
+    category: 'sap',
+    roles: ['all', 'erp', 'sap'],
+    visualKind: 'sap-gate',
+    featured: true,
+    title: {
+      vi: 'Hệ thống ERP Nội bộ Doanh nghiệp (Odoo — 4 Modules)',
+      en: 'Internal Corporate ERP System (Odoo — 4 Core Modules)',
+    },
+    subtitle: {
+      vi: 'Số hóa & tự động hóa 4 phân hệ lõi: Nhân sự, Tuyển dụng, Tài sản và Nghỉ phép trên nền tảng Odoo ERP',
+      en: 'Digitized & automated 4 core ERP modules: HR, Recruitment, Asset Management, and Leave on Odoo',
+    },
+    organization: {
+      vi: 'Công ty Cổ phần FINT',
+      en: 'FINT JSC',
+    },
+    timeframe: { vi: '12/2025 – 02/2026', en: 'Dec 2025 – Feb 2026' },
+    role: {
+      vi: 'Business Analyst (Process Automation, Sitemap, RBAC & Detailed Design)',
+      en: 'Business Analyst (Process Automation, Sitemap, RBAC & Detailed Design)',
+    },
+    badge: { vi: 'ERP Nội bộ · 4 Modules', en: 'Internal ERP · 4 Modules' },
+    badgeTone: 'blue',
+    keyHighlight: {
+      vi: 'Điểm sáng: Thiết kế trọn bộ 4 module ERP (Nhân sự, Tuyển dụng, Tài sản, Nghỉ phép) được thông qua và đưa vào vận hành thực tế.',
+      en: 'Key Impact: Designed 4 end-to-end Odoo ERP modules (HR, Recruitment, Assets, Leave) approved and deployed into internal production.',
+    },
+    shortSummary: {
+      vi: 'Khảo sát quy trình, đề xuất tự động hóa Tuyển dụng & Nghỉ phép, hoàn thiện Sitemap, Ma trận phân quyền và Thiết kế chi tiết 4 module ERP trên Odoo.',
+      en: 'Audited workflows, proposed automated Recruitment & Leave pipelines, and delivered Sitemap, RBAC Matrix, and Detailed Design for 4 Odoo ERP modules.',
+    },
+    summary: {
+      vi: 'Tham gia thiết kế hệ thống ERP nội bộ trên nền tảng Odoo nhằm số hóa và quản lý tập trung các quy trình vận hành doanh nghiệp (Nhân sự, Tuyển dụng, Tài sản, Nghỉ phép). Đề xuất tự động hóa luồng Tuyển dụng và Nghỉ phép được công ty thống nhất triển khai đưa vào sử dụng.',
+      en: 'Designed the internal Odoo ERP platform centralizing HR, Recruitment, Asset Management, and Leave workflows. Proposed automation for Recruitment and Leave pipelines that was approved and launched into daily company use.',
+    },
+    problem: {
+      vi: 'Quy trình tuyển dụng, duyệt nghỉ phép, quản lý hồ sơ nhân sự và cấp phát tài sản trước đây vận hành thủ công rời rạc, thiếu tập trung dữ liệu và khó phân quyền theo vai trò.',
+      en: 'Recruitment, leave approvals, employee records, and asset tracking previously ran on disconnected manual steps with weak role-based access control.',
+    },
+    approach: [
+      {
+        vi: 'Khảo sát hiện trạng quy trình tuyển dụng, nghỉ phép, nhân sự và quản lý tài sản tại doanh nghiệp.',
+        en: 'Conducted As-Is workflow audits across recruitment, leave, HR records, and asset management.',
+      },
+      {
+        vi: 'Đề xuất phương án tự động hóa luồng Tuyển dụng & Nghỉ phép, đồng thời số hóa quy trình Nhân sự & Tài sản.',
+        en: 'Proposed automated Recruitment & Leave approval pipelines alongside digitized HR & Asset lifecycles.',
+      },
+      {
+        vi: 'Hoàn thiện Sitemap toàn hệ thống, Ma trận phân quyền RBAC và Tài liệu thiết kế chi tiết trên Figma & SQL Server.',
+        en: 'Delivered full system Sitemap, RBAC Matrix, and Detailed Design specs aligned with Figma & SQL Server.',
+      },
+    ],
+    deliverables: [
+      { vi: 'Sitemap hệ thống ERP 4 phân hệ & Ma trận phân quyền RBAC', en: '4-Module ERP Sitemap & RBAC Permission Matrix' },
+      { vi: 'Tài liệu Thiết kế chi tiết & Giao diện mẫu trên Figma', en: 'Detailed Design Specs & Figma UI Prototypes' },
+    ],
+    outcomes: [
+      {
+        vi: 'Bộ tài liệu thiết kế được thông qua hoàn toàn, phát triển và đưa vào sử dụng thực tế trong doanh nghiệp.',
+        en: 'Design specs approved, built, and rolled out into daily corporate operations.',
+      },
+    ],
+    metrics: [
+      { value: '4 Modules', label: { vi: 'HR · Tuyển · TS · Phép', en: 'HR · Recruit · Asset · Leave' } },
+      { value: 'Odoo', label: { vi: 'Nền tảng ERP', en: 'ERP Platform' } },
+      { value: 'RBAC', label: { vi: 'Ma trận phân quyền', en: 'Permission Matrix' } },
+      { value: 'Live Use', label: { vi: 'Đưa vào vận hành', en: 'Deployed in Production' } },
+    ],
+    tools: ['Odoo ERP', 'Figma', 'SQL Server', 'Sitemap & RBAC', 'MS Office'],
+    baProcessSteps: [
+      {
+        phase: { vi: 'Bước 01 · Khảo sát', en: 'Step 01 · Discovery' },
+        title: { vi: 'Nghiên cứu 4 luồng vận hành cũ', en: 'Audit 4 Legacy Workflows' },
+        detail: {
+          vi: 'Phỏng vấn nội bộ để thu thập quy trình Nhân sự, Tuyển dụng, Tài sản và Nghỉ phép hiện hữu.',
+          en: 'Mapped existing internal HR, Recruitment, Asset, and Leave processes.',
+        },
+        artifact: 'As-Is ERP Process Map',
+      },
+      {
+        phase: { vi: 'Bước 02 · Tối ưu', en: 'Step 02 · Automation' },
+        title: { vi: 'Đề xuất tự động hóa quy trình', en: 'Propose Automated Pipelines' },
+        detail: {
+          vi: 'Thiết kế luồng duyệt tự động cho Tuyển dụng và Nghỉ phép thay thế thao tác thủ công.',
+          en: 'Designed automated approval flows for Recruitment and Leave requests.',
+        },
+        artifact: 'To-Be ERP Proposal',
+      },
+      {
+        phase: { vi: 'Bước 03 · Kiến trúc', en: 'Step 03 · Architecture' },
+        title: { vi: 'Sitemap & Ma trận phân quyền', en: 'Sitemap & RBAC Matrix' },
+        detail: {
+          vi: 'Xây dựng cấu trúc menu, luồng màn hình trên Figma và ma trận quyền theo từng phòng/vai trò.',
+          en: 'Defined full module Sitemap, Figma wireframes, and role-based access rules.',
+        },
+        artifact: 'Sitemap & RBAC Matrix',
+      },
+      {
+        phase: { vi: 'Bước 04 · Bàn giao', en: 'Step 04 · Delivery' },
+        title: { vi: 'Thiết kế chi tiết & Đưa vào dùng', en: 'Detailed Design & Rollout' },
+        detail: {
+          vi: 'Hoàn thiện tài liệu thiết kế chi tiết cho đội phát triển và nghiệm thu đưa vào sử dụng.',
+          en: 'Finalized detailed specs for engineering and supported internal rollout.',
+        },
+        artifact: 'Detailed ERP Design',
+      },
+    ],
+  },
 ];
 
 export const ADDITIONAL_EXPERIENCES: AdditionalExperience[] = [
   {
-    id: 'odoo-internal-erp',
-    title: {
-      vi: 'Hệ thống ERP Nội bộ Công ty (Odoo — 4 Modules)',
-      en: 'Internal Corporate ERP System (Odoo — 4 Modules)',
-    },
-    organization: 'FINT JSC',
-    timeframe: '12/2025 – 02/2026',
-    summary: {
-      vi: 'Số hóa và quản lý tập trung 4 quy trình vận hành lõi của doanh nghiệp (Nhân sự, Tuyển dụng, Tài sản, Nghỉ phép) trên nền tảng Odoo.',
-      en: 'Digitized and centralized 4 core corporate workflows (HR, Recruitment, Asset Management, Leave) on Odoo ERP.',
-    },
-    bullets: [
-      {
-        vi: 'Khảo sát quy trình thực tế và đề xuất tự động hóa luồng Tuyển dụng & Nghỉ phép được công ty phê duyệt triển khai.',
-        en: 'Audited internal workflows and proposed automated Recruitment & Leave pipelines approved for rollout.',
-      },
-      {
-        vi: 'Số hóa quy trình quản lý Nhân sự & Tài sản theo chuẩn mới, hoàn thiện Sitemap, Ma trận phân quyền và Tài liệu thiết kế chi tiết.',
-        en: 'Digitized HR & Asset management, delivering complete Sitemap, RBAC Matrix, and Detailed Design specs.',
-      },
-    ],
-    tools: ['Odoo ERP', 'Figma', 'SQL Server', 'Sitemap & RBAC'],
-  },
-  {
     id: 'messir-neo-aviation',
+    roles: ['all', 'gov'],
     title: {
       vi: 'Hệ thống Khí tượng Hàng không (MESSIR-NEO)',
       en: 'Aviation Meteorology System (MESSIR-NEO)',
@@ -1258,6 +1535,7 @@ export const ADDITIONAL_EXPERIENCES: AdditionalExperience[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'ba-modeling',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'layers',
     title: { vi: 'Business Analysis & Mô hình hóa', en: 'Business Analysis & Modeling' },
     subtitle: {
@@ -1275,6 +1553,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'domain',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'database',
     title: { vi: 'Domain & Nghiệp vụ Chuyên sâu', en: 'Domain & Industry Expertise' },
     subtitle: {
@@ -1290,6 +1569,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'technical',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'terminal',
     title: { vi: 'Nền tảng Kỹ thuật & AI', en: 'Technical & AI Engineering' },
     subtitle: {
@@ -1305,6 +1585,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'delivery',
+    roles: ['all', 'gov', 'erp', 'sap'],
     icon: 'sparkles',
     title: { vi: 'Phương pháp & Kỹ năng Mềm', en: 'Delivery & Stakeholder Skills' },
     subtitle: {
@@ -1323,6 +1604,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: 'tl-thanhliet',
+    roles: ['all', 'gov'],
     period: { vi: '12/2026 – Hiện tại', en: 'Dec 2026 – Present' },
     role: { vi: 'Business Analyst — Dự án UBND Phường Thanh Liệt', en: 'Business Analyst — Thanh Liet Municipal Platform' },
     organization: { vi: 'Công ty Cổ phần FINT', en: 'FINT JSC' },
@@ -1342,6 +1624,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'tl-cuctanso',
+    roles: ['all', 'gov'],
     period: { vi: '02/2026 – 12/2026', en: 'Feb 2026 – Dec 2026' },
     role: { vi: 'Business Analyst — Dự án Cục Tần số Vô tuyến điện & EVNICT & MESSIR-NEO', en: 'Business Analyst — Radio Frequency Dept, EVNICT & MESSIR-NEO' },
     organization: { vi: 'Công ty Cổ phần FINT', en: 'FINT JSC' },
@@ -1361,6 +1644,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'tl-odoo',
+    roles: ['all', 'erp', 'sap'],
     period: { vi: '12/2025 – 02/2026', en: 'Dec 2025 – Feb 2026' },
     role: { vi: 'Business Analyst — Hệ thống ERP Nội bộ (Odoo)', en: 'Business Analyst — Internal Odoo ERP System' },
     organization: { vi: 'Công ty Cổ phần FINT', en: 'FINT JSC' },
@@ -1376,6 +1660,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'tl-consulting',
+    roles: ['all', 'erp'],
     period: { vi: '2025 – 2026', en: '2025 – 2026' },
     role: { vi: 'Tư vấn & Xây dựng Web Thương hiệu Độc lập', en: 'Independent Web & Solution Consultant' },
     organization: { vi: 'Anytime Authentic (CSO) & Hộ kinh doanh Inox B2B', en: 'Anytime Authentic (CSO) & Stainless Steel B2B' },
@@ -1395,6 +1680,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'tl-fsoft',
+    roles: ['all', 'erp', 'sap'],
     period: { vi: '08/2024 – 01/2025', en: 'Aug 2024 – Jan 2025' },
     role: { vi: 'Thực tập sinh SAP ERP / Business Analyst (Trọng tâm ABAP)', en: 'SAP ERP / Business Analyst Intern (ABAP Focus)' },
     organization: { vi: 'FPT Software', en: 'FPT Software' },
@@ -1414,6 +1700,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'tl-fptu',
+    roles: ['all', 'gov', 'erp', 'sap'],
     period: { vi: '10/2021 – 10/2025', en: 'Oct 2021 – Oct 2025' },
     role: { vi: 'Kỹ sư Công nghệ Thông tin (K17) — Chuyên ngành hẹp Kỹ thuật phần mềm - SAP', en: 'B.Sc. Information Technology (K17) — Software Engineering - SAP' },
     organization: { vi: 'Đại học FPT Hà Nội', en: 'FPT University Hanoi' },

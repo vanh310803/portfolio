@@ -10,7 +10,7 @@
   --text-secondary: #475569;
   --border-subtle: rgba(15, 23, 42, 0.08);
   --accent-primary: #2563eb;
-  --grid-line: rgba(15, 23, 42, 0.045);
+  --grid-line: rgba(15, 23, 42, 0.025);
 }
 
 .dark {
@@ -21,7 +21,7 @@
   --text-secondary: #94a3b8;
   --border-subtle: rgba(148, 163, 184, 0.14);
   --accent-primary: #3b82f6;
-  --grid-line: rgba(148, 163, 184, 0.055);
+  --grid-line: rgba(148, 163, 184, 0.032);
 }
 
 html {
