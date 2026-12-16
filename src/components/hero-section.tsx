@@ -245,11 +245,11 @@ export function HeroSection() {
                     <div>
                       <p className="text-base font-bold">{pickText(PERSONAL_INFO.fullName, lang)}</p>
                       <p className="text-xs text-slate-200">
-                        {pickText(PERSONAL_INFO.education.school, lang)} · SAP
+                        Business Analyst · Gov, SAP ERP &amp; AI Web
                       </p>
                     </div>
-                    <span className="font-mono-code rounded-lg border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md">
-                      GPA 3.20
+                    <span className="font-mono-code rounded-lg border border-blue-400/40 bg-blue-600/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                      SAP S/4HANA · Gov BA
                     </span>
                   </div>
                 </div>
@@ -323,24 +323,54 @@ export function HeroSection() {
         </div>
 
         {/* 4-Column Verified KPI Metrics Strip */}
-        <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {UI_COPY.metrics.map((metric, idx) => (
-            <motion.div
-              key={metric.value}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.28 + idx * 0.07 }}
-              whileHover={{ y: -3 }}
-              className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-xs transition-colors hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/90"
-            >
-              <p className="font-mono-code text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                {metric.value}
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-600 sm:text-sm dark:text-slate-400">
-                {pickText(metric.label, lang)}
-              </p>
-            </motion.div>
-          ))}
+        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {UI_COPY.metrics.map((metric, idx) => {
+            const accentStyles = {
+              violet: {
+                bar: 'from-violet-600 to-indigo-500',
+                pill: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+              },
+              blue: {
+                bar: 'from-blue-600 to-sky-500',
+                pill: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300',
+              },
+              sky: {
+                bar: 'from-sky-500 to-cyan-500',
+                pill: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+              },
+              emerald: {
+                bar: 'from-emerald-500 to-teal-500',
+                pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+              },
+            }[metric.accent];
+
+            return (
+              <motion.div
+                key={metric.value}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28 + idx * 0.07 }}
+                whileHover={{ y: -4 }}
+                className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition-all hover:border-blue-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/95"
+              >
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accentStyles.bar}`}
+                />
+                <span
+                  className={`font-mono-code inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${accentStyles.pill}`}
+                >
+                  {pickText(metric.tag, lang)}
+                </span>
+                <p className="font-mono-code mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+                  {metric.value}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-600 dark:text-slate-300">
+                  {pickText(metric.label, lang)}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

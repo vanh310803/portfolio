@@ -189,7 +189,13 @@ export function SkillsAndTimeline() {
                     <Icon className="h-3.5 w-3.5" />
                   </span>
 
-                  <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-xs transition-colors hover:border-blue-400/50 sm:p-6 dark:border-slate-800 dark:bg-slate-900/90">
+                  <div
+                    className={`rounded-2xl border bg-white/95 p-5 shadow-xs transition-colors hover:border-blue-400/50 sm:p-6 dark:bg-slate-900/90 ${
+                      item.type !== 'education'
+                        ? 'border-slate-200/90 border-l-4 border-l-blue-600 dark:border-slate-800 dark:border-l-blue-500'
+                        : 'border-slate-200/70 dark:border-slate-800/80'
+                    }`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono-code rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
@@ -224,6 +230,17 @@ export function SkillsAndTimeline() {
                         </li>
                       ))}
                     </ul>
+
+                    {item.collapsedFootnote && (
+                      <details className="mt-3 text-[11px] text-slate-400 dark:text-slate-500">
+                        <summary className="cursor-pointer select-none transition-colors hover:text-slate-600 dark:hover:text-slate-300">
+                          {lang === 'vi' ? 'Thông tin học vụ chi tiết' : 'Academic metadata'}
+                        </summary>
+                        <p className="font-mono-code mt-1 pl-3 text-[11px] text-slate-500 dark:text-slate-400">
+                          {pickText(item.collapsedFootnote, lang)}
+                        </p>
+                      </details>
+                    )}
                   </div>
                 </motion.div>
               );

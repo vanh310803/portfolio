@@ -42,6 +42,7 @@ export interface CaseStudy {
   badge: LocalizedText;
   badgeTone: 'blue' | 'emerald' | 'amber' | 'violet' | 'slate';
   liveUrl?: string;
+  keyHighlight: LocalizedText;
   summary: LocalizedText;
   problem: LocalizedText;
   approach: LocalizedText[];
@@ -90,6 +91,7 @@ export interface TimelineItem {
   location: LocalizedText;
   type: 'work' | 'internship' | 'startup' | 'education';
   highlight?: LocalizedText;
+  collapsedFootnote?: LocalizedText;
   points: LocalizedText[];
 }
 
@@ -177,30 +179,50 @@ export const UI_COPY = {
   metrics: [
     {
       value: '312+',
+      accent: 'violet' as const,
+      tag: {
+        vi: 'Cục Tần số · DVC Quốc gia',
+        en: 'National Licensing Portal',
+      },
       label: {
-        vi: 'Biểu mẫu động & Schema TTHC chuẩn hóa',
-        en: 'Dynamic eForms & JSON Schemas Standardized',
+        vi: 'Biểu mẫu động JSON, hiệu chỉnh API & Mapping 16 Giấy phép',
+        en: 'Dynamic JSON eForms, API Tuning & 16-License Mapping',
       },
     },
     {
-      value: '210',
+      value: '24 URD · 210 UC',
+      accent: 'blue' as const,
+      tag: {
+        vi: 'UBND Thanh Liệt · Chủ trì',
+        en: 'Lead Spec & Gov Demo',
+      },
       label: {
-        vi: 'Use Cases / 24 URD v0.2 hệ thống quản lý địa bàn',
-        en: 'Use Cases / 24 URD v0.2 in Municipal Gov Platform',
+        vi: 'Tái cấu trúc 228 biểu mẫu phức tạp & trực tiếp Demo khách hàng',
+        en: 'Restructured 228 fragmented forms & led live Gov client demos',
       },
     },
     {
-      value: '50M VNĐ',
+      value: 'SAP S/4HANA',
+      accent: 'sky' as const,
+      tag: {
+        vi: 'FPT Software · ABAP',
+        en: 'FPT Software · ABAP',
+      },
       label: {
-        vi: 'Vốn đầu tư từ ĐH FPT cho dự án AI CURA',
-        en: 'Seed Funding from FPT University for CURA AI',
+        vi: 'Chuyên ngành hẹp SAP ERP, viết BRD/SRS/FS/TS & DEV Client 302',
+        en: 'SAP ERP Specialization, BRD/SRS/FS/TS & DEV Client 302',
       },
     },
     {
-      value: 'A → Z',
+      value: '50M VNĐ & Live Web',
+      accent: 'emerald' as const,
+      tag: {
+        vi: 'CURA AI · Anytime Authentic',
+        en: 'Funded AI & A–Z Product',
+      },
       label: {
-        vi: 'Thực chiến từ Nghiệp vụ, UI/UX đến Code & Deploy',
-        en: 'Full-cycle Delivery: Analysis, UX, Engineering & Ship',
+        vi: 'ĐH FPT đầu tư 50M VNĐ & Tự làm chủ Web AI chạy thực tế A–Z',
+        en: '50M VND FPTU Funding & Self-Built Production AI Web A–Z',
       },
     },
   ],
@@ -398,6 +420,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: 'Dự án Hiện tại · Gov Tech', en: 'Current Role · Gov Tech' },
     badgeTone: 'blue',
+    keyHighlight: {
+      vi: 'Điểm sáng: Tiếp nhận dự án từ Senior BA, một mình gỡ rối 228 biểu mẫu thành 24 bộ URD v0.2 chuẩn hóa & trực tiếp Demo chốt với UBND Phường.',
+      en: 'Key Impact: Assumed handover from Senior BA, restructured 228 forms into 24 unified URDs v0.2 & led live Ward client demos.',
+    },
     summary: {
       vi: 'Tiếp nhận bàn giao hệ thống quản lý địa bàn quy mô 5 phòng chuyên môn với kho tài liệu và 228 biểu mẫu khảo sát vốn bị phân mảnh từ giai đoạn trước. Sắp xếp lại toàn bộ luồng nghiệp vụ, thống nhất giao diện demo với UBND Phường và hoàn thiện bộ 24 tài liệu URD v0.2 (210 Use Cases / 1.072 giao dịch) cùng SRS.',
       en: 'Assumed ownership from a Senior BA on a 5-department municipal platform weighed down by 228 scattered survey forms. Re-architected workflows, aligned clean 100% Vietnamese UI prototypes with team & ward officials, and authored 24 URD v0.2 documents (210 Use Cases / 1,072 transactions) plus SRS.',
@@ -511,6 +537,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: '312 Biểu mẫu động · DVC', en: '312 Dynamic eForms · Gov' },
     badgeTone: 'violet',
+    keyHighlight: {
+      vi: 'Điểm sáng: Làm chủ 312 biểu mẫu động JSON, trực tiếp hiệu chỉnh API, đặc tả Mapping Tần số – 16 Giấy phép – Thông báo phí & Unit Test toàn luồng.',
+      en: 'Key Impact: Owned 312 dynamic JSON eForms, tuned API contracts, specified Spectrum–16 Licenses–Fee mapping & ran E2E flow unit tests.',
+    },
     summary: {
       vi: 'Tham gia xuyên suốt từ giai đoạn cấu hình 312 biểu mẫu động liên thông Cổng Dịch vụ công đến đặc tả nghiệp vụ lõi của phần mềm cấp phép tần số: mapping Bản khai -> Tính toán/Ấn định tần số -> Giấy phép -> Thông báo phí (Cấp quyền, Băng tần, Vệ tinh, Chậm nộp), hiệu chỉnh API biểu mẫu động, đề xuất giải pháp cho khách hàng và Unit Test luồng hệ thống.',
       en: 'Core BA across the full lifecycle from configuring 312 dynamic Form.io schemas for National Public Service Portal sync to deep domain specifications: Declaration -> Frequency Assignment Engine -> License Generation -> Fee Notices (Spectrum Auction, Annual/Re-issuance, Satellite Orbit, Late Penalty), dynamic form API tuning, client solution proposals, and system flow unit testing.',
@@ -625,6 +655,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: 'Live Production · A–Z', en: 'Live Production · A–Z' },
     badgeTone: 'amber',
+    keyHighlight: {
+      vi: 'Điểm sáng: Tự làm chủ 100% từ PRD, ERD 2 tầng đến code Next.js 15 + Gemini AI Smart Paste (<60s đăng bài) đang chạy Production thực tế.',
+      en: 'Key Impact: 100% A–Z ownership from PRD & 2-tier ERD to live Next.js 15 + Gemini AI Smart Paste (<60s publishing) in production.',
+    },
     summary: {
       vi: 'Xây dựng trọn gói nền tảng Showroom số cho thương hiệu đồng hồ cao cấp Anytime Authentic. Giải quyết triệt để 4 nút thắt của người bán đa kênh (trôi bài Facebook/Zalo, lệch định vị trên sàn rao vặt, nhập liệu thủ công chậm và chi phí hạ tầng) bằng Smart Paste AI (<60s), tách nền ảnh WASM 0đ trên trình duyệt, Showroom 3D Studio và bộ lọc 15 nhóm thuộc tính chuẩn Chrono24.',
       en: 'Delivered a complete luxury watch digital showroom and admin operations suite from scratch. Solved multi-channel pain points via Gemini-powered Smart Paste AI (<60s post-to-structured listing), $0 browser WASM background removal, 3D Studio inspection mode, 15-dimension watch filtering, and 1-click multi-channel export.',
@@ -737,6 +771,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: 'Đầu tư 50 Triệu · ĐH FPT', en: '50M VND Funded · FPTU' },
     badgeTone: 'emerald',
+    keyHighlight: {
+      vi: 'Điểm sáng: Nhận vốn đầu tư 50.000.000 VNĐ từ ĐH FPT; trực tiếp đảm nhiệm cả Phân tích nghiệp vụ (Figma) lẫn Lập trình Flutter + GPT API.',
+      en: 'Key Impact: Secured 50,000,000 VND funding from FPT University while handling both Business Analysis (Figma) and Flutter + GPT API coding.',
+    },
     summary: {
       vi: 'Tham gia phân tích nghiệp vụ, thiết kế luồng sản phẩm và lập trình ứng dụng di động CURA giúp người bệnh tiểu đường và người ăn kiêng theo dõi chỉ số đường huyết (GI) qua thao tác chụp ảnh món ăn. Ứng dụng xây dựng trên Flutter kết hợp API AI GPT để nhận diện món ăn, tra cứu ngưỡng GI và đưa ra gợi ý khẩu phần — nhận được gói đầu tư 50.000.000 VNĐ từ Trường Đại học FPT.',
       en: 'Contributed as Business Analyst and Flutter developer on CURA, a mobile app helping diabetic and health-conscious users check Glycemic Index (GI) by snapping meal photos. Built with Flutter and OpenAI GPT API for dish recognition, GI lookup, and portion suggestions — receiving 50,000,000 VND funding from FPT University.',
@@ -849,6 +887,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: 'FPT Software · SAP ERP', en: 'FPT Software · SAP ERP' },
     badgeTone: 'blue',
+    keyHighlight: {
+      vi: 'Điểm sáng: Nền tảng SAP bài bản tại FPT Software — viết trọn bộ BRD/SRS/FS/TS và triển khai Quality Gate (ATC/SCI) trên SAP DEV Client 302.',
+      en: 'Key Impact: Rigorous SAP training at FPT Software — authored full BRD/SRS/FS/TS specs and shipped ATC/SCI Quality Gate on SAP DEV Client 302.',
+    },
     summary: {
       vi: 'Trong kỳ thực tập tại FPT Software (08/2024 – 01/2025), tôi tiếp cận các phân hệ SAP phổ thông (MM, SD, FI/CO, PP, S/4HANA) với trọng tâm thực hành ABAP: tạo Master Data, thao tác quy trình mua bán & xuất nhập kho và viết tài liệu FS/TS. Điểm nhấn là dự án Transport Checking System (09/2024 – 12/2024) số hóa quy trình kiểm soát chất lượng và đẩy Transport Request (TR) trên SAP DEV Client 302.',
       en: 'During my SAP ERP internship at FPT Software (Aug 2024 – Jan 2025), I trained across MM, SD, FI/CO, and PP on S/4HANA with a primary focus on ABAP—configuring Master Data, executing procurement/inventory flows, and authoring FS/TS specs. Highlight project (Sep–Dec 2024): Transport Checking System on SAP DEV Client 302 automating TR lifecycle & ABAP quality gates.',
@@ -961,6 +1003,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: 'Solution Proposal · B2B', en: 'Solution Proposal · B2B' },
     badgeTone: 'amber',
+    keyHighlight: {
+      vi: 'Điểm sáng: Chuyển hóa nghiệp vụ kế toán & chuỗi cung ứng Inox phức tạp thành giải pháp Web “Zero-Jargon” 4 bước cho chủ hộ kinh doanh.',
+      en: 'Key Impact: Distilled complex steel fabrication & accounting rules into a 4-step “Zero-Jargon” Web Operations proposal for non-tech owners.',
+    },
     summary: {
       vi: 'Thực hiện khảo sát thực tế cho hộ kinh doanh chuỗi cung ứng Inox (nhập vật tư Inox từ nguồn cung → gia công thành phẩm → phân phối sỉ cho các đại lý). Đề xuất kiến trúc Web quản trị thu chi kế toán & vận hành theo triết lý “Zero-Jargon”: đơn giản hóa tối đa thuật ngữ kế toán/pháp lý/công nghệ để chủ hộ sử dụng trơn tru ngay lập tức.',
       en: 'Conducted business discovery for a stainless steel fabrication & distribution business (Raw Supply → Fabrication → Dealer Wholesale). Delivered a “Zero-Jargon” Web Operations & Cashflow Solution Proposal that hides complex accounting & tax terminology behind 4 intuitive daily actions so non-technical owners can run their business smoothly.',
@@ -1069,6 +1115,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     badge: { vi: '5 Tài liệu bàn giao · EVN', en: '5 Official Docs · EVN' },
     badgeTone: 'violet',
+    keyHighlight: {
+      vi: 'Điểm sáng: Tự động hóa đồng bộ 2 chiều ServiceDesk Plus ↔ Azure DevOps và trực tiếp hoàn thiện bàn giao trọn bộ 5 tài liệu nghiệm thu cho EVN.',
+      en: 'Key Impact: Automated 2-way ServiceDesk Plus ↔ Azure DevOps synchronization and delivered all 5 official EVN acceptance documents.',
+    },
     summary: {
       vi: 'Xây dựng hệ thống cấu hình động tích hợp dữ liệu giữa ServiceDesk Plus và Azure DevOps cho EVNICT. Giải quyết 4 điểm bất cập quy trình thủ công, thiết kế luồng đồng bộ tự động, phối hợp chặt chẽ cùng Dev kiểm thử logic đồng bộ và trực tiếp hoàn thiện bàn giao trọn bộ 5 tài liệu nghiệm thu cho EVN.',
       en: 'Architected the business requirements and dynamic mapping configuration bridging ServiceDesk Plus and Azure DevOps for EVNICT. Resolved 4 manual operational bottlenecks, defined automated sync state transitions, verified sync logic with developers, and delivered all 5 official EVN handoff documents.',
@@ -1264,7 +1314,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: 'Agile / Waterfall', detail: { vi: 'Jira, Redmine, Azure DevOps, Git workflow', en: 'Jira, Redmine, Azure DevOps & Git flow' } },
       { name: 'Client Demo & Pitch', detail: { vi: 'Demo UBND Phường, khách B2B & gọi vốn 50M ĐH FPT', en: 'Gov client demos, B2B proposals & 50M pitch' } },
-      { name: 'English (Intermediate)', detail: { vi: 'Đọc viết tài liệu kỹ thuật & đặc tả song ngữ', en: 'Technical reading & bilingual documentation' } },
+      { name: 'Technical Docs (VI/EN)', detail: { vi: 'Đọc hiểu tài liệu gốc & biên soạn đặc tả kỹ thuật song ngữ', en: 'Reading technical specs & authoring bilingual documentation' } },
       { name: 'AI-Assisted BA', detail: { vi: 'Tăng tốc rà soát lệch trường, kiểm chéo tài liệu', en: 'AI-accelerated spec auditing & traceability' } },
     ],
   },
@@ -1367,9 +1417,13 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     period: { vi: '10/2021 – 10/2025', en: 'Oct 2021 – Oct 2025' },
     role: { vi: 'Kỹ sư Công nghệ Thông tin (K17) — Chuyên ngành hẹp Kỹ thuật phần mềm - SAP', en: 'B.Sc. Information Technology (K17) — Software Engineering - SAP' },
     organization: { vi: 'Đại học FPT Hà Nội', en: 'FPT University Hanoi' },
-    location: { vi: 'GPA: 3.20 / 4.0 · Dự án CURA (Đầu tư 50M VNĐ)', en: 'GPA: 3.20 / 4.0 · CURA Project (50M VND Funded)' },
+    location: { vi: 'Hà Nội · Chuyên ngành hẹp SAP ERP', en: 'Hanoi · SAP ERP Specialization' },
     type: 'education',
     highlight: { vi: 'Đầu tư 50M VNĐ (CURA)', en: '50M VND Funded (CURA)' },
+    collapsedFootnote: {
+      vi: 'Niên khóa K17 (10/2021 – 10/2025) · Điểm tích lũy (GPA): 3.20 / 4.0',
+      en: 'Cohort K17 (Oct 2021 – Oct 2025) · Cumulative GPA: 3.20 / 4.0',
+    },
     points: [
       {
         vi: 'Theo học chuyên ngành hẹp Kỹ thuật phần mềm – SAP, kết hợp nền tảng lập trình Java/Web vững chắc.',

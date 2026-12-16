@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Moon, Printer, Sun } from 'lucide-react';
 import { usePortfolio } from '@/context/portfolio-context';
@@ -8,6 +8,7 @@ import { PERSONAL_INFO, pickText } from '@/data/portfolio-data';
 
 export default function PrintableCvPage() {
   const { lang, setLang, theme, toggleTheme } = usePortfolio();
+  const [showGpa, setShowGpa] = useState(false);
 
   const isVi = lang === 'vi';
 
@@ -48,6 +49,16 @@ export default function PrintableCvPage() {
               English
             </button>
           </div>
+
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 select-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            <input
+              type="checkbox"
+              checked={showGpa}
+              onChange={(e) => setShowGpa(e.target.checked)}
+              className="accent-blue-600"
+            />
+            <span>{isVi ? 'Hiện GPA' : 'Show GPA'}</span>
+          </label>
 
           <button
             type="button"
@@ -247,7 +258,15 @@ export default function PrintableCvPage() {
           <div className="mt-2 flex flex-wrap items-baseline justify-between text-xs text-slate-700">
             <div>
               <p className="text-sm font-bold text-slate-950">{pickText(PERSONAL_INFO.education.school, lang)}</p>
-              <p>{pickText(PERSONAL_INFO.education.major, lang)} · <strong>GPA: {PERSONAL_INFO.education.gpa}</strong></p>
+              <p>
+                {pickText(PERSONAL_INFO.education.major, lang)} ·{' '}
+                <strong>
+                  {isVi ? 'Dự án CURA được ĐH FPT đầu tư 50.000.000 VNĐ' : 'CURA Project Funded 50M VND by FPTU'}
+                </strong>
+                {showGpa && (
+                  <span className="text-slate-600"> · GPA: {PERSONAL_INFO.education.gpa}</span>
+                )}
+              </p>
             </div>
             <span className="font-semibold text-slate-600">{PERSONAL_INFO.education.period}</span>
           </div>

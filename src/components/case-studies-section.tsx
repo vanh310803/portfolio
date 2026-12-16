@@ -152,6 +152,11 @@ export function CaseStudiesSection() {
                         {pickText(project.summary, lang)}
                       </p>
 
+                      {/* Key Impact Callout */}
+                      <div className="mt-3.5 rounded-r-xl border-l-4 border-blue-600 bg-blue-50/75 px-3.5 py-2.5 text-xs leading-relaxed font-semibold text-slate-800 dark:border-blue-400 dark:bg-blue-950/35 dark:text-slate-100">
+                        {pickText(project.keyHighlight, lang)}
+                      </div>
+
                       {/* Embedded Interactive Preview */}
                       <div className="mt-4">
                         <ProjectVisualPreview kind={project.visualKind} compact />
