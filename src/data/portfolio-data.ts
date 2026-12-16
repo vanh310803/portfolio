@@ -138,8 +138,8 @@ export const UI_COPY = {
   },
   hero: {
     availability: {
-      vi: 'BA Khối Chính phủ @ FINT • Nền tảng SAP ERP @ FPT Software • Founder CURA',
-      en: 'Gov-Tech BA @ FINT • SAP ERP Foundation @ FPT Software • CURA Founder',
+      vi: 'Business Analyst Khối Chính phủ @ FINT • Nền tảng SAP ERP @ FPT Software',
+      en: 'Gov-Tech Business Analyst @ FINT • SAP ERP Foundation @ FPT Software',
     },
     headlinePrefix: {
       vi: 'Chuyển hóa nghiệp vụ phức tạp thành',
@@ -150,8 +150,8 @@ export const UI_COPY = {
       en: 'structured, production-ready digital solutions',
     },
     description: {
-      vi: 'Business Analyst có nền tảng SAP ERP (FPT Software) và kỹ thuật phần mềm (Java/Web/Flutter). Trực tiếp phân tích, thiết kế kiến trúc tài liệu & vận hành sản phẩm từ các hệ thống Chính phủ hàng trăm biểu mẫu đến ứng dụng AI khởi nghiệp và website thương mại B2C/B2B.',
-      en: 'Tech-savvy Business Analyst grounded in SAP ERP (FPT Software) and software engineering (Java/Web/Flutter). Delivering end-to-end analysis, URD/SRS architecture, and real products across large-scale government platforms, funded AI startups, and B2C/B2B web solutions.',
+      vi: 'Business Analyst có nền tảng SAP ERP (FPT Software) và kỹ thuật phần mềm (Java/Web/Flutter). Trực tiếp phân tích, thiết kế kiến trúc tài liệu & vận hành sản phẩm từ các hệ thống Chính phủ hàng trăm biểu mẫu đến ứng dụng AI và website thương mại B2C/B2B.',
+      en: 'Tech-savvy Business Analyst grounded in SAP ERP (FPT Software) and software engineering (Java/Web/Flutter). Delivering end-to-end analysis, URD/SRS architecture, and real products across large-scale government platforms, applied AI projects, and B2C/B2B web solutions.',
     },
     primaryCta: { vi: 'Khám phá Case Study', en: 'Explore Case Studies' },
     secondaryCta: { vi: 'Xem Hồ sơ CV', en: 'View Interactive CV' },
@@ -168,8 +168,8 @@ export const UI_COPY = {
         sub: { vi: 'MM / SD / FI-CO & Transport Gate', en: 'MM / SD / FI-CO & Transport Gate' },
       },
       cura: {
-        label: { vi: 'Đầu tư 50 Triệu VNĐ', en: '50M VND Funded' },
-        title: { vi: 'CURA AI · Founder', en: 'CURA AI · Founder' },
+        label: { vi: 'Dự án ĐH FPT · 50M VNĐ', en: 'FPTU Project · 50M VND' },
+        title: { vi: 'Dự án CURA · BA & Dev', en: 'CURA Project · BA & Dev' },
         sub: { vi: 'Flutter + GPT Food GI Scanner', en: 'Flutter + GPT Food GI Scanner' },
       },
     },
@@ -267,7 +267,7 @@ export const UI_COPY = {
       { key: 'all' as const, label: { vi: 'Tất cả (7)', en: 'All (7)' } },
       { key: 'gov' as const, label: { vi: 'Chính phủ & Tích hợp', en: 'Gov & Enterprise' } },
       { key: 'sap' as const, label: { vi: 'SAP ERP', en: 'SAP ERP' } },
-      { key: 'product' as const, label: { vi: 'Startup & Sản phẩm A–Z', en: 'Startup & A–Z Build' } },
+      { key: 'product' as const, label: { vi: 'Sản phẩm AI & Web A–Z', en: 'AI & A–Z Web Builds' } },
       { key: 'consulting' as const, label: { vi: 'Tư vấn Giải pháp B2B', en: 'B2B Solution Proposal' } },
     ],
     readDeepDive: { vi: 'Xem phân tích BA chi tiết', en: 'Inspect BA Case Study' },
@@ -365,7 +365,7 @@ export const VALUE_PILLARS: ValuePillar[] = [
       en: 'Hands-on background in Java/Web, SQL, REST APIs, Flutter + GPT AI (CURA), and Next.js 15 + Supabase (Anytime Authentic) enables seamless Dev collaboration and end-to-end delivery.',
     },
     highlights: [
-      { vi: 'Founder & Dev CURA — Đầu tư 50 triệu VNĐ từ ĐH FPT', en: 'CURA Founder & Dev — 50M VND Funded by FPTU' },
+      { vi: 'Tham gia phân tích & lập trình dự án CURA (ĐH FPT đầu tư 50M VNĐ)', en: 'BA & Flutter Dev on CURA student project (50M VND funded by FPTU)' },
       { vi: 'Xây dựng A–Z Showroom AI Anytime Authentic', en: 'Built A–Z AI Watch Showroom Anytime Authentic' },
       { vi: 'Unit Test luồng hệ thống & hiệu chỉnh API biểu mẫu', en: 'Flow Unit Testing & dynamic form API alignment' },
     ],
@@ -723,23 +723,23 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: 'CURA — AI Food Scanner & Glycemic Index (GI) Mobile App',
     },
     subtitle: {
-      vi: 'Dự án Startup được Đại học FPT đầu tư 50.000.000 VNĐ · Vai trò Founder, BA/Product Lead kiêm Mobile/AI Developer',
-      en: 'Funded 50,000,000 VND by FPT University · Role: Founder, BA/Product Lead & Flutter/AI Developer',
+      vi: 'Dự án sinh viên được Đại học FPT đầu tư 50.000.000 VNĐ · Phân tích nghiệp vụ & Lập trình Flutter + GPT API',
+      en: 'Student project funded 50,000,000 VND by FPT University · Business Analysis & Flutter + GPT API Development',
     },
     organization: {
-      vi: 'Dự án Khởi nghiệp @ Đại học FPT (Đầu tư 50 Triệu VNĐ)',
-      en: 'Funded Venture @ FPT University (50M VND Investment)',
+      vi: 'Dự án Sinh viên @ Đại học FPT (Đầu tư 50 Triệu VNĐ)',
+      en: 'Student Project @ FPT University (50M VND Funded)',
     },
-    timeframe: { vi: '2024 – 2025 · Thời sinh viên', en: '2024 – 2025 · University Venture' },
+    timeframe: { vi: '2024 – 2025 · Thời sinh viên', en: '2024 – 2025 · University Project' },
     role: {
-      vi: 'Founder, BA / Product Lead kiêm Mobile Developer (Flutter & GPT AI)',
-      en: 'Founder, BA / Product Lead & Mobile Developer (Flutter & GPT AI)',
+      vi: 'Business Analyst & Mobile Developer (Flutter)',
+      en: 'Business Analyst & Mobile Developer (Flutter)',
     },
     badge: { vi: 'Đầu tư 50 Triệu · ĐH FPT', en: '50M VND Funded · FPTU' },
     badgeTone: 'emerald',
     summary: {
-      vi: 'Khởi xướng và trực tiếp phát triển ứng dụng di động CURA giúp người bệnh tiểu đường và người ăn kiêng kiểm soát đường huyết hằng ngày chỉ bằng một thao tác chụp ảnh món ăn. Dự án kết hợp ứng dụng Flutter với API AI GPT để nhận diện món ăn, quy đổi chỉ số đường huyết (GI) và đưa ra cảnh báo/gợi ý khẩu phần tức thì — xuất sắc nhận gói đầu tư 50.000.000 VNĐ từ Trường Đại học FPT.',
-      en: 'Founded and engineered CURA, a mobile health companion helping diabetic and health-conscious users manage glycemic intake effortlessly by snapping a photo of their meal. Built with Flutter and OpenAI GPT API for food recognition, GI lookup, and portion guidance — securing a 50,000,000 VND investment from FPT University.',
+      vi: 'Tham gia phân tích nghiệp vụ, thiết kế luồng sản phẩm và lập trình ứng dụng di động CURA giúp người bệnh tiểu đường và người ăn kiêng theo dõi chỉ số đường huyết (GI) qua thao tác chụp ảnh món ăn. Ứng dụng xây dựng trên Flutter kết hợp API AI GPT để nhận diện món ăn, tra cứu ngưỡng GI và đưa ra gợi ý khẩu phần — nhận được gói đầu tư 50.000.000 VNĐ từ Trường Đại học FPT.',
+      en: 'Contributed as Business Analyst and Flutter developer on CURA, a mobile app helping diabetic and health-conscious users check Glycemic Index (GI) by snapping meal photos. Built with Flutter and OpenAI GPT API for dish recognition, GI lookup, and portion suggestions — receiving 50,000,000 VND funding from FPT University.',
     },
     problem: {
       vi: 'Người tiểu đường hoặc tiền tiểu đường tại Việt Nam rất khó tra cứu chỉ số đường huyết (GI) của các món ăn thuần Việt (phở, cơm tấm, bún, trái cây nhiệt đới) vì bảng dinh dưỡng rời rạc, khó nhớ và mất nhiều bước nhập liệu thủ công vào app calo truyền thống.',
@@ -759,30 +759,30 @@ export const CASE_STUDIES: CaseStudy[] = [
         en: 'Integrated GPT AI API with structured nutrition prompts to recognize dishes, score GI tiers (Low <55, Medium 56–69, High >=70), and suggest healthier swaps.',
       },
       {
-        vi: 'Chuẩn bị hồ sơ sản phẩm, phân tích mô hình tài chính/tăng trưởng và thuyết trình bảo vệ thành công gói tài trợ 50.000.000 VNĐ từ Đại học FPT.',
-        en: 'Built the product roadmap, business case, and pitched successfully to secure 50,000,000 VND seed funding from FPT University.',
+        vi: 'Chuẩn bị tài liệu sản phẩm, phân tích bài toán giá trị và trình bày demo để nhận gói hỗ trợ/đầu tư 50.000.000 VNĐ từ Đại học FPT.',
+        en: 'Prepared product documentation, value-case analysis, and live demo to receive 50,000,000 VND project funding from FPT University.',
       },
     ],
     deliverables: [
       { vi: 'Ứng dụng Mobile Flutter hoàn chỉnh kết nối GPT AI Vision/Text API', en: 'Working Flutter Mobile App integrated with GPT AI API' },
       { vi: 'Bộ thiết kế UI/UX & Product Spec trên Figma cho toàn bộ luồng ứng dụng', en: 'Complete Figma UI/UX System & Product Requirement Specs' },
-      { vi: 'Hồ sơ gọi vốn & Mô hình sản phẩm đạt tài trợ 50.000.000 VNĐ', en: 'Pitch Deck & Business Model winning 50M VND University Investment' },
+      { vi: 'Hồ sơ sản phẩm & Bản demo nhận gói đầu tư 50.000.000 VNĐ từ ĐH FPT', en: 'Product Deck & Demo receiving 50M VND University Funding' },
     ],
     outcomes: [
       {
-        vi: 'Chinh phục hội đồng đánh giá Trường Đại học FPT và nhận khoản đầu tư 50.000.000 VNĐ ngay từ khi còn ngồi trên ghế nhà trường.',
-        en: 'Passed FPT University evaluation panel and secured 50,000,000 VND venture funding while still an undergraduate.',
+        vi: 'Dự án được Trường Đại học FPT đánh giá khả thi và cấp khoản đầu tư 50.000.000 VNĐ từ thời sinh viên.',
+        en: 'Validated by FPT University review panel and awarded 50,000,000 VND student project funding.',
       },
       {
-        vi: 'Rèn luyện tư duy làm sản phẩm 0→1 trọn vẹn: từ thấu hiểu nỗi đau người dùng, thiết kế Figma, trực tiếp viết code Flutter/AI đến bảo vệ bài toán kinh doanh.',
-        en: 'Built strong 0-to-1 product ownership: uniting user empathy, Figma UX, hands-on Flutter + AI coding, and business pitching.',
+        vi: 'Tích lũy kinh nghiệm thực tế khi vừa phân tích nhu cầu người dùng, thiết kế Figma vừa trực tiếp code Flutter kết nối GPT API.',
+        en: 'Gained practical experience uniting user discovery, Figma prototyping, and hands-on Flutter + GPT API engineering.',
       },
     ],
     metrics: [
       { value: '50M VNĐ', label: { vi: 'Đầu tư từ ĐH FPT', en: 'FPTU Investment' } },
       { value: 'Flutter', label: { vi: 'Cross-platform App', en: 'Mobile Client' } },
       { value: 'GPT API', label: { vi: 'AI Nhận diện thực phẩm', en: 'AI Food Recognition' } },
-      { value: '0 → 1', label: { vi: 'Founder & Dev Lead', en: 'Founder & Dev Lead' } },
+      { value: 'BA + Dev', label: { vi: 'Phân tích & Lập trình', en: 'Analysis & Coding' } },
     ],
     tools: ['Flutter', 'Dart', 'OpenAI GPT API', 'Figma', 'Product Strategy', 'Glycemic Index DB'],
     baProcessSteps: [
@@ -1365,19 +1365,19 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: 'tl-fptu',
     period: { vi: '10/2021 – 10/2025', en: 'Oct 2021 – Oct 2025' },
-    role: { vi: 'Kỹ sư Công nghệ Thông tin (K17) — Chuyên ngành hẹp SAP & Founder CURA', en: 'B.Sc. Information Technology (K17) — SAP Specialization & CURA Founder' },
+    role: { vi: 'Kỹ sư Công nghệ Thông tin (K17) — Chuyên ngành hẹp Kỹ thuật phần mềm - SAP', en: 'B.Sc. Information Technology (K17) — Software Engineering - SAP' },
     organization: { vi: 'Đại học FPT Hà Nội', en: 'FPT University Hanoi' },
-    location: { vi: 'GPA: 3.20 / 4.0 · Quỹ đầu tư 50 Triệu VNĐ', en: 'GPA: 3.20 / 4.0 · 50M VND Funded Startup' },
+    location: { vi: 'GPA: 3.20 / 4.0 · Dự án CURA (Đầu tư 50M VNĐ)', en: 'GPA: 3.20 / 4.0 · CURA Project (50M VND Funded)' },
     type: 'education',
-    highlight: { vi: 'Đầu tư 50M VNĐ (CURA)', en: '50M VND Seed Funded (CURA)' },
+    highlight: { vi: 'Đầu tư 50M VNĐ (CURA)', en: '50M VND Funded (CURA)' },
     points: [
       {
         vi: 'Theo học chuyên ngành hẹp Kỹ thuật phần mềm – SAP, kết hợp nền tảng lập trình Java/Web vững chắc.',
         en: 'Majored in Software Engineering – SAP alongside strong Java & Web development foundations.',
       },
       {
-        vi: 'Sáng lập, dẫn dắt sản phẩm & lập trình Flutter + GPT AI cho ứng dụng quét chỉ số GI thực phẩm CURA — nhận đầu tư 50.000.000 VNĐ từ ĐH FPT.',
-        en: 'Founded, led product analysis, and coded Flutter + GPT AI for CURA Food GI Scanner — awarded 50,000,000 VND investment from FPT University.',
+        vi: 'Tham gia phân tích nghiệp vụ, thiết kế sản phẩm và lập trình Flutter + GPT API cho dự án ứng dụng quét chỉ số GI thực phẩm CURA (được ĐH FPT đầu tư 50.000.000 VNĐ).',
+        en: 'Contributed to business analysis, product design, and Flutter + GPT API development for CURA Food GI Scanner (funded 50,000,000 VND by FPT University).',
       },
     ],
   },

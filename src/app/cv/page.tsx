@@ -210,18 +210,18 @@ export default function PrintableCvPage() {
               </ul>
             </div>
 
-            {/* Startup & Self-Owned Consulting */}
+            {/* Student Project & Self-Owned Consulting */}
             <div className="print-break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between">
                 <h3 className="text-sm font-bold text-slate-950">
-                  {isVi ? 'Dự án Khởi nghiệp & Tư vấn Xây dựng Sản phẩm Độc lập' : 'Funded Startup & Independent Product / Web Consulting'}
+                  {isVi ? 'Dự án Sản phẩm & Tư vấn Xây dựng Web Độc lập' : 'Product Projects & Independent Web Consulting'}
                 </h3>
                 <span className="text-xs font-semibold text-slate-600">2024 – 2026</span>
               </div>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">
                 <li>
                   <strong>CURA — {isVi ? 'App AI Quét Chỉ số GI Thực phẩm (Đầu tư 50.000.000 VNĐ từ ĐH FPT):' : 'AI Food GI Scanner (50M VND Funded by FPTU):'}</strong>{' '}
-                  {isVi ? 'Founder, BA/Product Lead kiêm Mobile Dev; xây dựng bằng Flutter tích hợp OpenAI GPT API nhận diện món ăn & cảnh báo đường huyết.' : 'Founder, BA/Product Lead & Dev; built in Flutter + OpenAI GPT API for food recognition & GI guidance.'}
+                  {isVi ? 'BA & Mobile Dev; phân tích luồng người dùng, thiết kế Figma và lập trình bằng Flutter tích hợp OpenAI GPT API nhận diện món ăn & tra cứu chỉ số GI.' : 'BA & Mobile Dev; user flow analysis, Figma UI, and Flutter + OpenAI GPT API development for food recognition & GI lookup.'}
                 </li>
                 <li>
                   <strong>Anytime Authentic ({isVi ? 'Làm chủ A–Z' : 'Full A–Z Build'} — anytime-authentic.vercel.app):</strong>{' '}
